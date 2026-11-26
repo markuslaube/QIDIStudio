@@ -1,0 +1,42 @@
+  name: Sync Upstream (Keep QIDI & pgLibConnect)
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 2 1 * *' # Läuft monatlich 1 Stunde vor deinem Docker-Build
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout arm64-main
+        uses: actions/checkout@v5
+        with:
+          ref: arm64-main
+          fetch-depth: 0
+
+      - name: Fetch QIDITECH upstream
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@://github.com"
+          git remote add upstream https://github.com
+          git fetch upstream main
+
+      - name: Merge upstream without deleting QIDI & pgLibConnect
+        run: |
+          # Upstream mergen (bei Konflikten gewinnt unser Stand)
+          git merge upstream/main --no-commit --no-ff -X ours || true
+
+          # Falls Upstream src/slic3r/QIDI oder deps/pgLibConnect gelöscht hat: aus unserem main-Backup wiederherstellen!
+          git checkout origin/main -- src/slic3r/QIDI deps/pgLibConnect
+
+          # Änderungen committen, falls neue Commits dazugekommen sind
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: sync upstream QIDITECH/QIDIStudio (preserve QIDI & pgLibConnect)"
+            git push origin arm64-main
+          else
+            echo "Keine neuen Upstream-Änderungen vorhanden."
+          fi
