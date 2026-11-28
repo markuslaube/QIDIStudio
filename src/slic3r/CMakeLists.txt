@@ -672,20 +672,20 @@ add_subdirectory(GUI/DeviceTab)
 add_subdirectory(GUI/fila_manager)
 add_subdirectory(GUI/DeviceWeb)
 
-if(QDT_RELEASE_TO_PUBLIC)
-	list(APPEND SLIC3R_GUI_SOURCES
-			QIDI/QIDINetwork.cpp
-			QIDI/QIDINetwork.hpp
-			QIDI/QIDINetworkTypes.hpp
-			QIDI/QIDISSEClientV2.cpp
-			QIDI/QIDISSEClientV2.hpp
-            QIDI/P2PManager.cpp
-		    QIDI/P2PManager.hpp
-		    QIDI/UserPresetSyncManager.cpp
-			QIDI/UserPresetSyncManager.hpp
-
-		)
-endif ()
+# if(QDT_RELEASE_TO_PUBLIC)
+# 	list(APPEND SLIC3R_GUI_SOURCES
+# 			QIDI/QIDINetwork.cpp
+# 			QIDI/QIDINetwork.hpp
+# 			QIDI/QIDINetworkTypes.hpp
+# 			QIDI/QIDISSEClientV2.cpp
+# 			QIDI/QIDISSEClientV2.hpp
+#           QIDI/P2PManager.cpp
+# 		    QIDI/P2PManager.hpp
+# 		    QIDI/UserPresetSyncManager.cpp
+# 			QIDI/UserPresetSyncManager.hpp
+# 
+# 		)
+# endif ()
 
 
 if (WIN32)
