@@ -28,6 +28,10 @@ public:
     std::string get_url(Args&&...) { return ""; }
     template<typename... Args>
     std::string post(Args&&...) { return ""; }
+    template<typename... Args>
+    std::string get_maker_user_name(Args&&...) { return ""; }
+    template<typename... Args>
+    bool refresh_token(Args&&...) { return false; }
 };
 
 struct NetDevice {
