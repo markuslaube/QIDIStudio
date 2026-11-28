@@ -13,7 +13,7 @@ public:
     void init() {}
 
     template<typename... Args>
-    void user_info(Args&&...) {}
+    std::string user_info(Args&&...) { return ""; }
 
     template<typename... Args>
     void check_new_version(Args&&...) {}
