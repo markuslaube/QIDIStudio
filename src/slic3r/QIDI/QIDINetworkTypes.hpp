@@ -31,7 +31,7 @@ public:
     template<typename... Args>
     std::string get_maker_user_name(Args&&...) { return ""; }
     template<typename... Args>
-    bool refresh_token(Args&&...) { return false; }
+    std::string refresh_token(Args&&...) { return ""; }
 };
 
 struct NetDevice {
