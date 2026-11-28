@@ -8,4 +8,6 @@ public:
     }
     void init() {}
     void sync() {}
+    void start() {}
+    void stop() {}
 };
