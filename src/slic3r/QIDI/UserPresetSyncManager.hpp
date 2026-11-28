@@ -8,6 +8,9 @@ public:
     }
     void init() {}
     void sync() {}
-    void start() {}
-    void stop() {}
+    template<typename... Args>
+    void start(Args&&...) {}
+    template<typename... Args>
+    void stop(Args&&...) {}
 };
+
