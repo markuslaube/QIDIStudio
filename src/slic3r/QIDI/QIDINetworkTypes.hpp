@@ -14,14 +14,20 @@ enum class TargetType {
     TARGET_CLOUD = 1
 };
 
-enum PRINTERTYPE {
-    PRINTER_UNKNOWN = 0
-};
+#define PRINTERTYPE TargetType::TARGET_PRINTER
 
 class MakerHttpHandle {
 public:
-    static std::string get_url(const std::string&) { return ""; }
-    static std::string post(const std::string&, const std::string&) { return ""; }
+    static MakerHttpHandle& getInstance() {
+        static MakerHttpHandle i;
+        return i;
+    }
+    template<typename... Args>
+    void init(Args&&...) {}
+    template<typename... Args>
+    std::string get_url(Args&&...) { return ""; }
+    template<typename... Args>
+    std::string post(Args&&...) { return ""; }
 };
 
 struct NetDevice {
