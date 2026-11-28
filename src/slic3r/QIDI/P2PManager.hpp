@@ -16,15 +16,19 @@ public:
     template<typename... Args>
     bool isConnected(Args&&...) { return false; }
     template<typename... Args>
-    void on(Args&&...) {}
+    int on(Args&&...) { return 0; }
     template<typename... Args>
     void off(Args&&...) {}
     template<typename... Args>
-    void onText(Args&&...) {}
+    int onText(Args&&...) { return 0; }
     template<typename... Args>
-    void onBinary(Args&&...) {}
+    int onBinary(Args&&...) { return 0; }
+    template<typename... Args>
+    int onFile(Args&&...) { return 0; }
     template<typename... Args>
     bool sendTextCommand(Args&&...) { return false; }
     template<typename... Args>
     bool sendBinaryCommand(Args&&...) { return false; }
+    template<typename... Args>
+    bool sendFile(Args&&...) { return false; }
 };
